@@ -1,3 +1,43 @@
+# ==================================================
+#  camfilmci.com - Cam Filmci Murat Usta
+#  Ev, ofis ve iş yeri için cam filmi | İstanbul
+#  Site: https://camfilmci.com/
+# ==================================================
+
+# Google: sayfalar, görseller ve reklam kalite kontrolü
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: AdsBot-Google
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
+# Diğer arama motorları
+User-agent: Bingbot
+User-agent: YandexBot
+User-agent: YandexImages
+User-agent: Applebot
+User-agent: DuckDuckBot
+Allow: /
+
+# Yapay zekâ destekli arama ve asistanlar
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+Allow: /
+
+# WhatsApp ve sosyal medya bağlantı önizlemeleri
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: LinkedInBot
+Allow: /
+
+# Diğer bütün tarayıcılar
 User-agent: *
 Allow: /
+
+# Site haritası (sayfalar ve görseller)
 Sitemap: https://camfilmci.com/sitemap.xml
