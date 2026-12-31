@@ -38,6 +38,8 @@ var q=$('teklif');if(q)q.onsubmit=function(e){e.preventDefault();var v=function(
 // Bölge arama
 var a=$('ara');if(a)a.onsubmit=function(e){e.preventDefault();var k=a.querySelector('input').value.trim(),L=k.toLocaleLowerCase('tr');if(!k)return;var x=all('.il .l2 a,.g6 a').filter(function(y){return y.textContent.trim().toLocaleLowerCase('tr')===L})[0];location.href=x?x.href:WA+encodeURIComponent('Merhaba, '+k+' için cam filmi fiyatı almak istiyorum.')};
 })();
+// Video: tıklanınca yüklenir
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.vp');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?autoplay=1&rel=0&playsinline=1';f.title=a.dataset.t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.className='vf';a.replaceWith(f);f.focus()});
 
 // Google Analytics: sayfa hızını etkilememesi için ilk harekette ya da 5 sn sonra yüklenir. Gizlilik sayfasından kapatılabilir.
 (function(){var G='G-DGKGCYXDE1',K='cerez',d=document;if(location.hostname.indexOf('camfilmci.com')<0)return;
