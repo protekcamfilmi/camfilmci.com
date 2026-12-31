@@ -1,0 +1,21 @@
+name: IndexNow bildirimi
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+jobs:
+  bildir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 .github/scripts/indexnow.py
+        env:
+          ONCE: ${{ github.event.before }}
+          HEPSI: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
