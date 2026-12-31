@@ -39,5 +39,5 @@ Allow: /
 User-agent: *
 Allow: /
 
-# Site haritası (sayfalar ve görseller)
+# Site haritası (sayfalar, ilçeler, iller, blog, görseller ve videolar)
 Sitemap: https://camfilmci.com/sitemap.xml
