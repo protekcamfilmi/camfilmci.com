@@ -27,6 +27,11 @@ for i in range(20):
 print("Anahtar dosyası:", s)
 time.sleep(60)
 veri = json.dumps({"host": "camfilmci.com", "key": KEY, "keyLocation": SITE + KEY + ".txt", "urlList": urls}).encode()
-s, b = al(urllib.request.Request("https://api.indexnow.org/indexnow", data=veri, headers={"Content-Type": "application/json; charset=utf-8"}))
-print("IndexNow yanıtı:", s, b)
-sys.exit(0 if s in (200, 202) else 1)
+# İlk seferde doğrulama birkaç dakika sürebilir; 403, 429 ve sunucu hatalarında yeniden dene
+for i in range(15):
+    s, b = al(urllib.request.Request("https://api.indexnow.org/indexnow", data=veri, headers={"Content-Type": "application/json; charset=utf-8"}))
+    print("IndexNow yanıtı:", s, b, flush=True)
+    if s in (200, 202): sys.exit(0)
+    if s in (400, 422): break
+    time.sleep(90)
+sys.exit(1)
