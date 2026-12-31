@@ -4,14 +4,14 @@ var WA='https://wa.me/905404500034?text=';
 // Mobil menü
 var m=d.querySelector('.bg');
 if(m)m.onclick=function(){var o=b.classList.toggle('M');m.setAttribute('aria-expanded',o)};
-all('.mr>button').forEach(function(x){x.onclick=function(){var o=x.parentNode.classList.toggle('o');x.setAttribute('aria-expanded',o)}});
+all('.mr>button').forEach(function(x){x.onclick=function(){var o=x.parentNode.classList.toggle('o'),s=x.nextElementSibling;if(s.id==='sh'&&!s.firstChild)s.innerHTML=d.querySelector('.i81').innerHTML;x.setAttribute('aria-expanded',o)}});
 // Masaüstü açılır menüler
-var t;function shut(){b.classList.remove('S1','S2')}function later(){clearTimeout(t);t=setTimeout(shut,180)}
-[['.n1','.g1','S1'],['.n2','.g2','S2']].forEach(function(r){var a=d.querySelector(r[0]),p=d.querySelector(r[1]);if(!a||!p)return;
+var t;function shut(){b.classList.remove('S1','S2','S3')}function later(){clearTimeout(t);t=setTimeout(shut,180)}
+[['.n1','.g1','S1'],['.n2','.g2','S2'],['.n3','.g3','S3']].forEach(function(r){var a=d.querySelector(r[0]),p=d.querySelector(r[1]);if(!a||!p)return;
   var open=function(){clearTimeout(t);shut();b.classList.add(r[2])};
   a.addEventListener('mouseenter',open);a.addEventListener('focus',open);a.addEventListener('mouseleave',later);
   p.addEventListener('mouseenter',function(){clearTimeout(t)});p.addEventListener('mouseleave',later)});
-all('nav a:not(.n1):not(.n2)').forEach(function(a){a.addEventListener('focus',shut)});
+all('nav a:not(.n1):not(.n2):not(.n3)').forEach(function(a){a.addEventListener('focus',shut)});
 d.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
 // Sık sorulan sorular (mobilde aç / kapat)
 all('.fq2 li').forEach(function(l,i){var q=l.querySelector('button');if(!i)l.classList.add('op');q.setAttribute('aria-expanded',!i);q.onclick=function(){q.setAttribute('aria-expanded',l.classList.toggle('op'))}});
@@ -36,7 +36,7 @@ if(h){var nf=function(x,k){return x.toLocaleString('tr-TR',{minimumFractionDigit
 // Teklif formu: WhatsApp mesajı olarak açılır
 var q=$('teklif');if(q)q.onsubmit=function(e){e.preventDefault();var v=function(n){return q.elements[n].value.trim()},s='Merhaba, teklif almak istiyorum.\nAd: '+v('ad')+(v('tel')?'\nTelefon: '+v('tel'):'')+(v('ilce')?'\nİlçe: '+v('ilce'):'')+'\nFilm: '+v('film')+(v('not')?'\nNot: '+v('not'):'');location.href=WA+encodeURIComponent(s)};
 // Bölge arama
-var a=$('ara');if(a)a.onsubmit=function(e){e.preventDefault();var k=a.querySelector('input').value.trim(),L=k.toLocaleLowerCase('tr');if(!k)return;var x=all('.il .l2 a,.g6 a').filter(function(y){return y.textContent.trim().toLocaleLowerCase('tr')===L})[0];location.href=x?x.href:WA+encodeURIComponent('Merhaba, '+k+' için cam filmi fiyatı almak istiyorum.')};
+var a=$('ara');if(a)a.onsubmit=function(e){e.preventDefault();var k=a.querySelector('input').value.trim(),L=k.toLocaleLowerCase('tr');if(!k)return;var x=all('.il .l2 a,.g6 a,.bg7 li a').filter(function(y){return y.textContent.trim().toLocaleLowerCase('tr')===L})[0];location.href=x?x.href:WA+encodeURIComponent('Merhaba, '+k+' için cam filmi fiyatı almak istiyorum.')};
 })();
 // Video: tıklanınca yüklenir
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.vp');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?autoplay=1&rel=0&playsinline=1';f.title=a.dataset.t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.className='vf';a.replaceWith(f);f.focus()});
