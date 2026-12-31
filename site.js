@@ -13,6 +13,10 @@ var t;function shut(){b.classList.remove('S1','S2','S3')}function later(){clearT
   p.addEventListener('mouseenter',function(){clearTimeout(t)});p.addEventListener('mouseleave',later)});
 all('nav a:not(.n1):not(.n2):not(.n3)').forEach(function(a){a.addEventListener('focus',shut)});
 d.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
+// Yukarı çık oku
+var yk=d.createElement('button'),yb=0;yk.type='button';yk.className='yk';yk.setAttribute('aria-label','Sayfanın başına dön');yk.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.500 11.500L12 5l6.500 6.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+yk.onclick=function(){scrollTo(0,0)};b.appendChild(yk);
+addEventListener('scroll',function(){var g=pageYOffset>600;if(g!==yb){yb=g;yk.classList.toggle('g',g)}},{passive:true});
 // Sık sorulan sorular (mobilde aç / kapat)
 all('.fq2 li').forEach(function(l,i){var q=l.querySelector('button');if(!i)l.classList.add('op');q.setAttribute('aria-expanded',!i);q.onclick=function(){q.setAttribute('aria-expanded',l.classList.toggle('op'))}});
 // Galeri ve blog süzgeci
