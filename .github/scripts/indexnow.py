@@ -1,4 +1,4 @@
-# Değişen sayfaları IndexNow ile Bing, Yandex ve ortaklarına bildirir. Metni değişmeyen sayfa gönderilmez.
+# Değişen sayfaları IndexNow ile Bing, Yandex ve ortaklarına bildirir. Metni ve görselleri değişmeyen sayfa gönderilmez.
 import glob, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 SITE = "https://camfilmci.com/"
 KEY = next(f[:-4] for f in glob.glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}\.txt", f))
@@ -7,7 +7,7 @@ def git(*a):
     r = subprocess.run(["git", *a], capture_output=True, text=True); return r.stdout if r.returncode == 0 else None
 def oz(h):
     m = re.search(r"(?s)<main.*?</main>", h or ""); t = re.search(r"(?s)<title>.*?</title>", h or "")
-    return sorted(re.sub(r"(?s)<(script|style|svg).*?</\1>|<[^>]+>", " ", (t[0] if t else "") + (m[0] if m else "")).split())
+    return sorted(re.sub(r"(?s)<(script|style|svg).*?</\1>|<[^>]+>", " ", (t[0] if t else "") + (m[0] if m else "")).split() + re.findall(r'<img[^>]*?src="([^"?]+)', m[0] if m else ""))
 urls = [u for f in sorted(glob.glob("sitemap-*.xml")) for u in re.findall(r"<loc>([^<]+)</loc>", open(f, encoding="utf-8").read())]
 urls = list(dict.fromkeys(urls))
 if not HEPSI and ONCE and git("cat-file", "-e", ONCE + ":" + KEY + ".txt") is not None:
