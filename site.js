@@ -45,14 +45,17 @@ var a=$('ara');if(a)a.onsubmit=function(e){e.preventDefault();var k=a.querySelec
 // Video: tıklanınca yüklenir
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.vp');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.v+'?autoplay=1&rel=0&playsinline=1';f.title=a.dataset.t;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.className='vf';a.replaceWith(f);f.focus()});
 
-// Google Analytics: sayfa hızını etkilememesi için ilk harekette ya da 5 sn sonra yüklenir. Gizlilik sayfasından kapatılabilir.
+// Sarı düğmelerin yanıp sönmesi ilk harekette ya da 9 sn sonra başlar
+(function(){function b(){document.documentElement.classList.add('hrk')}['pointerdown','touchstart','scroll','keydown','mousemove'].forEach(function(e){addEventListener(e,b,{once:true,passive:true})});setTimeout(b,9000)})();
+
+// Google Analytics: sayfa hızını etkilememesi için ilk harekette ya da 11 sn sonra yüklenir. Gizlilik sayfasından kapatılabilir.
 (function(){var G='G-DGKGCYXDE1',K='cerez',d=document;if(location.hostname.indexOf('camfilmci.com')<0)return;
 var L=window.dataLayer=window.dataLayer||[],ok;function g(){L.push(arguments)}
 function kapali(){try{var v=JSON.parse(localStorage.getItem(K));return !!v&&v.c==='hayir'}catch(e){return false}}
 function yaz(c){try{localStorage.setItem(K,JSON.stringify({c:c,t:Date.now()}))}catch(e){}}
 function y(){if(ok||kapali())return;ok=1;g('js',new Date());g('config',G);var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+G;d.head.appendChild(s)}
 function sil(){d.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();if(n.indexOf('_ga')===0)['',';domain=.camfilmci.com'].forEach(function(x){d.cookie=n+'=;path=/;max-age=0'+x})})}
-['pointerdown','touchstart','scroll','keydown','mousemove'].forEach(function(e){addEventListener(e,y,{once:true,passive:true})});setTimeout(y,5000);
+['pointerdown','touchstart','scroll','keydown','mousemove'].forEach(function(e){addEventListener(e,y,{once:true,passive:true})});setTimeout(y,11000);
 var t=d.getElementById('cerez-tercih');if(t){var k=kapali();t.innerHTML='<p>'+(k?'Bu cihazda ziyaret ölçümü kapalı.':'Bu cihazda ziyaret ölçümü açık.')+'</p><button type="button" class="btn">'+(k?'Ölçümü aç':'Ölçümü kapat')+'</button>';t.querySelector('button').onclick=function(){if(k)yaz('evet');else{window['ga-disable-'+G]=true;yaz('hayir');sil()}location.reload()}}
 d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||kapali())return;y();var h=a.getAttribute('href');
 if(h.indexOf('tel:')==0)g('event','telefon_tiklama',{numara:h.slice(4)});else if(h.indexOf('wa.me')>0)g('event','whatsapp_tiklama')},true)})();
